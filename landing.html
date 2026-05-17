@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayArc | Institutional Subscriptions on Arc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing-page">
+
+    <nav class="navbar landing-nav">
+        <div class="nav-brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            PayArc
+        </div>
+        <div class="nav-actions">
+            <a href="index.html" class="btn btn-primary" style="text-decoration: none;">Launch App</a>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">Institutional Subscriptions on the Arc Network</h1>
+            <p class="hero-subtitle">Manage, track, and automate your Web3 treasury outflows with absolute precision. Powered by Circle's high-performance stablecoin settlement layer.</p>
+            <div class="hero-actions">
+                <a href="index.html" class="btn btn-primary btn-lg" style="text-decoration: none;">Get Started</a>
+                <a href="#infrastructure" class="btn btn-outline btn-lg" style="text-decoration: none;">How it Works</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="infrastructure" class="infrastructure-section container">
+        <div class="text-center mb-4">
+            <h2>Powered by Arc Infrastructure</h2>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">PayArc seamlessly integrates with real-world institutional protocols building on the Arc blockchain, giving you direct control over complex decentralized services.</p>
+        </div>
+
+        <div class="feature-grid">
+            <!-- CCTP Bridge -->
+            <div class="feature-card card fade-in-up">
+                <div class="feature-icon" style="color: #2563EB;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </div>
+                <h3>Circle CCTP Bridge Node</h3>
+                <p>Authorize recurring payments to maintain high-availability Cross-Chain Transfer Protocol nodes. Automatically fund your cross-chain bridges with USDC without manual intervention.</p>
+            </div>
+
+            <!-- StableFX -->
+            <div class="feature-card card fade-in-up">
+                <div class="feature-icon" style="color: #10B981;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <h3>StableFX Trading Engine</h3>
+                <p>Manage subscription allowances for Circle's on-chain foreign exchange systems. Set strict monthly limits on FX conversion fees to protect your corporate treasury.</p>
+            </div>
+
+            <!-- Malachite -->
+            <div class="feature-card card fade-in-up">
+                <div class="feature-icon" style="color: #8B5CF6;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                </div>
+                <h3>Malachite Validator Hosting</h3>
+                <p>Keep the Arc Network secure. Automate the payment of hosting fees for Malachite consensus engine validators. If a node goes down, instantly pause payments.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="container text-center">
+            <p style="color: var(--text-secondary);">&copy; 2026 PayArc Protocol. Built on the Arc Network.</p>
+        </div>
+    </footer>
+    <style>
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <script>
+        // Scroll-triggered fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Stagger the animations
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 150);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
